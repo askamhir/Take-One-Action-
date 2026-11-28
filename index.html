@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>TAKE one action — Information, made actionable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span>TAKE <b>one action</b></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active"><span class="nav-icon">✳</span> Overview</button>
+      <button class="nav-item" id="focusInput"><span class="nav-icon">＋</span> New analysis</button>
+      <div class="side-card">
+        <div class="side-card-icon">✦</div>
+        <div class="side-card-title">Less noise.<br>More clarity.</div>
+        <p>Turn lengthy information into meaningful next steps.</p>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span id="connectionText">Checking service…</span>
+        <div class="sidebar-foot">A smarter way to stay focused.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+        <div class="top-actions"><span class="privacy-pill"><span>●</span> Private workspace</span><div class="avatar">TA</div></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR INFORMATION, IN FOCUS</div>
+          <h1>Make sense of<br>the <em>information.</em></h1>
+          <p>Too much information? Bring your documents together, uncover what matters, and leave with one clear direction.</p>
+          <div class="hero-points"><span>✦ Clear summaries</span><span>↗ Key insights</span><span>✓ Action-ready</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="orbit-core"><div class="core-glow"></div><span>TA</span></div>
+          <div class="float-card float-top"><span class="mini-icon">✦</span><span><b>Clarity found</b><small>Important ideas, surfaced</small></span></div>
+          <div class="float-card float-bottom"><span class="mini-check">✓</span><span><b>One next step</b><small>Turn insight into action</small></span></div>
+          <div class="spark spark-one">✧</div><div class="spark spark-two">✦</div>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel input-panel" id="inputPanel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">START HERE</div><h2>Bring your information</h2><p>Upload a document or paste your text below.</p></div>
+            <span class="step-number">01 <i>/ 02</i></span>
+          </div>
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept=".txt,.md,.pdf,.docx" hidden />
+            <span class="upload-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg></span>
+            <b>Drop your file here, or <u>browse</u></b>
+            <small>PDF, DOCX, TXT or MD · Maximum 10 MB</small>
+            <div class="file-selected" id="fileSelected"></div>
+          </label>
+          <div class="or-divider"><span>OR PASTE TEXT</span></div>
+          <div class="textarea-wrap"><textarea id="documentText" placeholder="Paste an article, meeting notes, research, report or any long text…"></textarea><div class="text-meta"><span id="charCount">0 characters</span><span>Minimum 30 characters</span></div></div>
+          <div class="input-footer">
+            <div class="input-note"><span>⌁</span> Your original content stays available for review.</div>
+            <button class="primary-btn" id="analyzeBtn"><span>Make it clear</span><span class="btn-arrow">↗</span></button>
+          </div>
+          <div class="error-message" id="errorMessage" role="alert"></div>
+        </div>
+
+        <div class="panel guide-panel">
+          <div class="section-kicker">THE TAKE ONE ACTION METHOD</div><h2>From overload<br>to <em>forward motion.</em></h2>
+          <div class="method-list">
+            <div class="method-item"><div class="method-icon violet">01</div><div><b>Gather</b><p>Bring scattered information into one place.</p></div></div>
+            <div class="method-item"><div class="method-icon blue">02</div><div><b>Understand</b><p>AI identifies the main message and key details.</p></div></div>
+            <div class="method-item"><div class="method-icon mint">03</div><div><b>Act</b><p>See practical next steps without the noise.</p></div></div>
+          </div>
+          <div class="guide-quote">“Clarity is not about knowing everything. It is knowing what matters next.”</div>
+        </div>
+      </section>
+
+      <section class="results-section hidden" id="resultsSection">
+        <div class="results-heading"><div><div class="section-kicker">YOUR CLARITY REPORT</div><h2>Here’s what matters.</h2><p>Review the AI-generated insights and decide your next move.</p></div><span class="step-number">02 <i>/ 02</i></span></div>
+        <div class="result-grid">
+          <article class="result-card summary-card"><div class="result-card-head"><span class="result-icon">✦</span><span class="result-label">EXECUTIVE SUMMARY</span><button class="icon-btn" data-copy="summary" title="Copy summary">⧉</button></div><div class="result-content" id="summaryResult"></div></article>
+          <article class="result-card"><div class="result-card-head"><span class="result-icon blue-icon">◈</span><span class="result-label">KEY TAKEAWAYS</span><button class="icon-btn" data-copy="keyPoints" title="Copy key points">⧉</button></div><div class="result-content list-content" id="keyPointsResult"></div></article>
+          <article class="result-card action-card"><div class="result-card-head"><span class="result-icon green-icon">↗</span><span class="result-label">POTENTIAL ACTIONS</span><button class="icon-btn" data-copy="actionItems" title="Copy actions">⧉</button></div><div class="result-content list-content" id="actionItemsResult"></div></article>
+        </div>
+        <div class="report-footer"><div class="report-meta" id="reportMeta">Analysis complete</div><div class="report-actions"><button class="secondary-btn" id="downloadBtn">↓ Download report</button><button class="secondary-btn" id="newAnalysisBtn">＋ New analysis</button></div></div>
+        <p class="disclaimer">AI-generated content can contain errors or omit details. Always verify important information against the original document.</p>
+      </section>
+      <footer class="footer"><span>© 2026 TAKE one action</span><span>Less information overload. More meaningful action.</span></footer>
+    </main>
+  </div>
+
+  <div class="loading-overlay hidden" id="loadingOverlay"><div class="loading-card"><div class="loader-orbit"><span></span></div><h3>Finding your focus…</h3><p>Reading, organizing and connecting the important details.</p><div class="loading-bar"><span></span></div><small>This may take a little while for longer documents.</small></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
